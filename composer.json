@@ -38,7 +38,6 @@
     "symfony/dependency-injection": "^6.4 || ^7.4 || ^8.0",
     "symfony/event-dispatcher-contracts": "^3.0",
     "symfony/http-kernel": "^6.4 || ^7.4 || ^8.0",
-    "symfony/routing": "^6.4 || ^7.4 || ^8.0",
     "symfony/translation-contracts": "^3.0",
     "symfony/yaml": "^6.4 || ^7.4 || ^8.0",
     "twig/twig": "^3.1"

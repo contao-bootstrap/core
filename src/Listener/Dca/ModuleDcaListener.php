@@ -4,20 +4,18 @@ declare(strict_types=1);
 
 namespace ContaoBootstrap\Core\Listener\Dca;
 
+use BadMethodCallException;
 use Contao\BackendUser;
 use Contao\Controller;
 use Contao\CoreBundle\Framework\Adapter;
 use Contao\CoreBundle\Framework\ContaoFramework;
 use Contao\Database;
 use Contao\DataContainer;
-use Contao\Image;
 use Contao\Input;
-use Contao\StringUtil;
 use Doctrine\DBAL\Connection;
 use Netzmacht\Contao\Toolkit\Dca\DcaManager;
 use Netzmacht\Contao\Toolkit\Dca\Listener\AbstractListener;
 use Override;
-use Symfony\Component\Routing\RouterInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function array_key_exists;
@@ -26,8 +24,6 @@ use function array_merge;
 use function array_unique;
 use function assert;
 use function implode;
-use function sprintf;
-use function str_replace;
 
 final class ModuleDcaListener extends AbstractListener
 {
@@ -37,7 +33,6 @@ final class ModuleDcaListener extends AbstractListener
         private readonly TranslatorInterface $translator,
         private readonly Connection $connection,
         private readonly ContaoFramework $framework,
-        private readonly RouterInterface $router,
         private readonly Adapter $inputAdapter,
     ) {
         parent::__construct($dcaManager);
@@ -81,38 +76,22 @@ final class ModuleDcaListener extends AbstractListener
     /**
      * Generate the page picker.
      *
+     * The page picker relied on the contao_backend_page route which does not exist since Contao 5.0.
+     *
+     * @deprecated Deprecated since 3.2 and will be removed in 4.0. Use the native DCA picker via
+     *             'eval' => ['dcaPicker' => true] instead.
+     *
      * @param DataContainer $dataContainer The data container driver.
      *
-     * @SuppressWarnings(PHPMD.Superglobals)
+     * @throws BadMethodCallException Always as the page picker is not supported anymore.
+     *
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function pagePicker(DataContainer $dataContainer): string
     {
-        $template  = ' <a href="%s" title="%s"';
-        $template .= ' onclick="Backend.getScrollOffset();Backend.openModalSelector({\'width\':765,\'title\':\'%s\'';
-        $template .= ',\'url\':this.href,\'id\':\'%s\',\'tag\':\'ctrl_%s\',\'self\':this});return false">%s</a>';
-
-        return sprintf(
-            $template,
-            $this->router->generate(
-                'contao_backend_page',
-                [
-                    'do'    => $this->inputAdapter->get('do'),
-                    'table' => $dataContainer->table,
-                    'field' => $dataContainer->field,
-                    'value' => str_replace(['{{link_url::', '}}'], '', $dataContainer->value),
-                ],
-            ),
-            StringUtil::specialchars($this->translator->trans('MSC.pagepicker', [], 'contao_default')),
-            StringUtil::specialchars(
-                str_replace("'", "\\'", $this->translator->trans('MOD.page.0', [], 'contao_default')),
-            ),
-            $dataContainer->field,
-            $dataContainer->field . (Input::get('act') === 'editAll' ? '_' . $dataContainer->id : ''),
-            Image::getHtml(
-                'pickpage.gif',
-                $this->translator->trans('MSC.pagepicker', [], 'contao_default'),
-                'style="vertical-align:top;cursor:pointer"',
-            ),
+        throw new BadMethodCallException(
+            'The page picker is not supported anymore. Use the native DCA picker via '
+            . '\'eval\' => [\'dcaPicker\' => true] instead.',
         );
     }
 
