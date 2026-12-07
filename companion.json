@@ -1,6 +1,6 @@
 {
   "receipts": [
-    "projects/contao-bundle/5.3"
+    "projects/contao-bundle/5.3-6.0"
   ],
   "config": {
     "phpConstraint": "^8.2"

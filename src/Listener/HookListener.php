@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace ContaoBootstrap\Core\Listener;
 
-use Contao\CoreBundle\ServiceAnnotation\Hook;
+use Contao\CoreBundle\DependencyInjection\Attribute\AsHook;
+use Contao\CoreBundle\Event\LayoutEvent;
 use Contao\LayoutModel;
 use Contao\PageModel;
 use ContaoBootstrap\Core\Environment;
@@ -30,9 +31,8 @@ final class HookListener
 
     /**
      * Initialize bootstrap at initialize system hook.
-     *
-     * @Hook("initializeSystem")
      */
+    #[AsHook('initializeSystem')]
     public function initializeSystem(): void
     {
         $this->initializeEnvironment();
@@ -52,9 +52,8 @@ final class HookListener
      *
      * @param PageModel   $page   Current page.
      * @param LayoutModel $layout Page layout.
-     *
-     * @Hook("getPageLayout")
      */
+    #[AsHook('getPageLayout')]
     public function initializeLayout(PageModel $page, LayoutModel $layout): void
     {
         $environment         = $this->environment;
@@ -64,5 +63,21 @@ final class HookListener
 
         $event = new InitializeLayout($environment, $layout, $page);
         $this->eventDispatcher->dispatch($event);
+    }
+
+    /**
+     * Initialize layout for modern layouts.
+     *
+     * Modern layouts are rendered by the content composition builder which does not trigger the getPageLayout hook.
+     * The layout event is dispatched before the slots are rendered, so the environment is initialized in time.
+     */
+    public function onLayout(LayoutEvent $event): void
+    {
+        $layout = $event->getLayout();
+        if ($layout === null) {
+            return;
+        }
+
+        $this->initializeLayout($event->getPage(), $layout);
     }
 }
