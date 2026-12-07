@@ -26,8 +26,8 @@ See [changelog](CHANGELOG.md)
 Requirements
 ------------
 
- - PHP ^8.2
- - Contao ^5.3
+ - PHP ^8.3
+ - Contao ^5.3 || ^6.0
 
 
 Install

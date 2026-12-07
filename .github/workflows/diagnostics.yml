@@ -14,11 +14,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: '8.2'
-            php: '8.2'
-            phpcq_install: 'update'
-            phpcq_flags: ''
-            composer_install: 'update'
           - name: '8.3'
             php: '8.3'
             phpcq_install: 'update'

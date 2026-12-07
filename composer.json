@@ -29,7 +29,7 @@
     "source": "https://github.com/contao-bootstrap/core"
   },
   "require": {
-    "php": "^8.2",
+    "php": "^8.3",
     "contao-community-alliance/meta-palettes": "^2.0",
     "contao/core-bundle": "^5.3 || ^6.0",
     "doctrine/dbal": "^3.10 || ^4.4",
