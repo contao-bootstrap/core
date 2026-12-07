@@ -2,6 +2,36 @@
 Changelog
 =========
 
+3.2.0 (2026-12-07)
+------------------
+
+### Added
+
+ - Add compatibility with Contao 6, Symfony 8 and contao-toolkit 5
+ - Initialize the bootstrap environment for modern layouts using the `LayoutEvent` (Contao 5.7.1+)
+
+### Changed
+
+ - Register hooks using `#[AsHook]` attributes instead of the `@Hook` annotations removed in Contao 6
+ - Use Contao's `ScopeMatcher` instead of the toolkit `RequestScopeMatcher` removed in contao-toolkit 5
+ - Remove `symfony/routing` dependency
+
+### Deprecated
+
+ - `ModuleDcaListener::pagePicker()` is deprecated and throws an exception as the required route does not exist
+   since Contao 5.0. Use the native DCA picker via `'eval' => ['dcaPicker' => true]` instead.
+
+3.1.2 (2026-06-24)
+------------------
+
+ - Remove old backend css
+
+3.1.1 (2026-06-08)
+------------------
+
+ - Replace deprecated DBAL schema methods
+ - Reuse config instance when generating the layout meta palette
+
 3.1.0 (2026-06-02)
 ------------------
 
