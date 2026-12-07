@@ -22,6 +22,7 @@ psalm.xml export-ignore
 .gitignore export-ignore
 .phpcq.lock export-ignore
 .phpcq.yaml.dist export-ignore
+/spec export-ignore
 companion.json export-ignore
 composer.lock -diff
 phpcs.xml.dist export-ignore
@@ -29,3 +30,6 @@ psalm.xml export-ignore
 
 # PHP files
 *.php text eol=lf diff=php
+
+# Claude Code
+.claude export-ignore
