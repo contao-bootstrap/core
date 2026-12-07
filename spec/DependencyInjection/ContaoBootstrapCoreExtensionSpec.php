@@ -31,6 +31,7 @@ final class ContaoBootstrapCoreExtensionSpec extends ObjectBehavior
     public function it_loads_default_configuration(ContainerBuilder $container): void
     {
         $container->fileExists(Argument::any())->willReturn(true);
+        $container->hasParameter(Argument::any())->willReturn(false);
         $container->removeBindings(Argument::cetera());
         $container->setDefinition(Argument::cetera());
 
@@ -46,6 +47,7 @@ final class ContaoBootstrapCoreExtensionSpec extends ObjectBehavior
     public function it_loads_custom_configuration(ContainerBuilder $container): void
     {
         $container->fileExists(Argument::any())->willReturn(true);
+        $container->hasParameter(Argument::any())->willReturn(false);
         $container->removeBindings(Argument::cetera());
         $container->setDefinition(Argument::cetera());
 

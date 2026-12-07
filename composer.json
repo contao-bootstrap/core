@@ -32,7 +32,7 @@
     "php": "^8.2",
     "contao-community-alliance/meta-palettes": "^2.0",
     "contao/core-bundle": "^5.3",
-    "doctrine/dbal": "^3.9 || ^4.0",
+    "doctrine/dbal": "^3.10 || ^4.0",
     "netzmacht/contao-toolkit": "^4.0",
     "symfony/config": "^6.4 || ^7.4",
     "symfony/dependency-injection": "^6.4 || ^7.4",
@@ -48,7 +48,7 @@
     "netzmacht/phpspec-phpcq-plugin": "@dev",
     "phpcq/coding-standard": "^2.1.2",
     "phpcq/runner-bootstrap": "@dev",
-    "phpspec/phpspec": "^7.0 || ^8.0"
+    "phpspec/phpspec": "^6.0 || ^7.0 || ^8.0"
   },
   "conflict": {
     "contao/manager-plugin": "<2.1 || >= 3.0",
