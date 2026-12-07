@@ -50,7 +50,6 @@ services:
       - '@translator'
       - '@database_connection'
       - '@contao.framework'
-      - '@router'
       - '@netzmacht.contao_toolkit.contao.input_adapter'
 
   ContaoBootstrap\Core\Listener\BackendListener:
