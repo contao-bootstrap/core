@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace spec\ContaoBootstrap\Core\Listener;
 
+use Contao\CoreBundle\Routing\ScopeMatcher;
 use ContaoBootstrap\Core\Listener\BackendListener;
-use Netzmacht\Contao\Toolkit\Routing\RequestScopeMatcher;
 use Netzmacht\Contao\Toolkit\View\Assets\AssetsManager;
 use PhpSpec\ObjectBehavior;
 use Prophecy\Argument;
@@ -15,7 +15,7 @@ use Symfony\Component\HttpKernel\Event\RequestEvent;
 /** @SuppressWarnings(PHPMD.CamelCaseMethodName) */
 final class BackendListenerSpec extends ObjectBehavior
 {
-    public function let(AssetsManager $assetsManager, RequestScopeMatcher $scopeMatcher): void
+    public function let(AssetsManager $assetsManager, ScopeMatcher $scopeMatcher): void
     {
         $this->beConstructedWith($assetsManager, $scopeMatcher, ['style.css']);
     }
@@ -27,7 +27,7 @@ final class BackendListenerSpec extends ObjectBehavior
 
     public function it_registers_styles_in_backend_scope(
         AssetsManager $assetsManager,
-        RequestScopeMatcher $scopeMatcher,
+        ScopeMatcher $scopeMatcher,
         RequestEvent $event,
         Request $request,
     ): void {
@@ -48,7 +48,7 @@ final class BackendListenerSpec extends ObjectBehavior
 
     public function it_does_not_register_assets_outside_backend_scope(
         AssetsManager $assetsManager,
-        RequestScopeMatcher $scopeMatcher,
+        ScopeMatcher $scopeMatcher,
         RequestEvent $event,
         Request $request,
     ): void {

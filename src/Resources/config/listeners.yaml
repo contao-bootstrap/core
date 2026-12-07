@@ -19,15 +19,21 @@ services:
 
   contao_bootstrap.core.listener.parse_template:
     class: ContaoBootstrap\Core\Listener\TemplateParseListener
+    autoconfigure: true
     arguments:
       - '@contao_bootstrap.view.template.pre_render_filter'
       - '@contao_bootstrap.view.template.post_render_filter'
 
   contao_bootstrap.core.listener.hook_listener:
     class: ContaoBootstrap\Core\Listener\HookListener
+    autoconfigure: true
     arguments:
       - '@event_dispatcher'
       - '@contao_bootstrap.environment'
+    tags:
+      - name: kernel.event_listener
+        event: 'Contao\CoreBundle\Event\LayoutEvent'
+        method: 'onLayout'
 
   contao_bootstrap.core.listener.layout_dca:
     class: ContaoBootstrap\Core\Listener\Dca\LayoutDcaListener
@@ -50,7 +56,7 @@ services:
   ContaoBootstrap\Core\Listener\BackendListener:
     arguments:
       - '@netzmacht.contao_toolkit.assets_manager'
-      - '@netzmacht.contao_toolkit.routing.scope_matcher'
+      - '@contao.routing.scope_matcher'
       - '%contao_bootstrap.backend.css%'
     tags:
       - { name: 'kernel.event_listener', event: 'kernel.request' }
