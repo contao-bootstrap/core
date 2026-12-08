@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<psalm xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="https://getpsalm.org/schema/config" errorLevel="3" hideExternalErrors="true" findUnusedCode="false" xsi:schemaLocation="https://getpsalm.org/schema/config https://getpsalm.org/schema/config" findUnusedBaselineEntry="false">
+<psalm xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="https://getpsalm.org/schema/config" errorLevel="3" hideExternalErrors="true" findUnusedCode="false" xsi:schemaLocation="https://getpsalm.org/schema/config https://getpsalm.org/schema/config" findUnusedBaselineEntry="false" findUnusedIssueHandlerSuppression="false">
     <projectFiles>
         <directory name="src"/>
         <ignoreFiles>
@@ -22,6 +22,18 @@
                 <referencedMethod name="Doctrine\DBAL\Schema\AbstractSchemaManager::introspectTable"/>
             </errorLevel>
         </DeprecatedMethod>
+        <InternalMethod>
+            <errorLevel type="suppress">
+                <!-- Reported with Contao 5.3.0 only. The methods are the public API of the contao.framework service. -->
+                <referencedMethod name="Contao\CoreBundle\Framework\ContaoFramework::createInstance"/>
+            </errorLevel>
+        </InternalMethod>
+        <UndefinedClass>
+            <errorLevel type="suppress">
+                <!-- The LayoutEvent is available since Contao 5.7, the listener is not called in older versions. -->
+                <referencedClass name="Contao\CoreBundle\Event\LayoutEvent"/>
+            </errorLevel>
+        </UndefinedClass>
     </issueHandlers>
 
     <universalObjectCrates>
