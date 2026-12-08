@@ -44,7 +44,7 @@
   },
   "require-dev": {
     "contao/manager-plugin": "^2.1",
-    "netzmacht/phpspec-phpcq-plugin": "@dev",
+    "netzmacht/phpspec-phpcq-plugin": "^1.0.1",
     "phpcq/coding-standard": "^2.1.2",
     "phpcq/runner-bootstrap": "@dev",
     "phpspec/phpspec": "^6.0 || ^7.0 || ^8.0"
