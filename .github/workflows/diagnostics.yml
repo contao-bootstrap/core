@@ -32,6 +32,11 @@ jobs:
             phpcq_install: 'update'
             phpcq_flags: ''
             composer_install: 'update'
+          - name: '8.3-lowest'
+            php: '8.3'
+            phpcq_install: 'update'
+            phpcq_flags: ''
+            composer_install: 'update --prefer-lowest'
     steps:
       - name: PHP ${{ matrix.name }} Pull source
         uses: actions/checkout@v7
