@@ -1,8 +1,11 @@
-name: contao-bootrap-core
+name: Code Quality Diagnostics
 
 on:
   push:
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -30,50 +33,51 @@ jobs:
             phpcq_flags: ''
             composer_install: 'update'
     steps:
-      - name: PHP ${{ matrix.php }} Pull source
+      - name: PHP ${{ matrix.name }} Pull source
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       # see https://github.com/shivammathur/setup-php
-      - name: PHP ${{ matrix.php }} Setup PHP.
+      - name: PHP ${{ matrix.name }} Setup PHP.
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
 
-      - name: PHP ${{ matrix.php }} Cache composer cache directory
+      - name: PHP ${{ matrix.name }} Cache composer cache directory
         uses: actions/cache@v6
         env:
-          cache-name: phpcq-composer-cache-dir-${{ matrix.php }}
+          cache-name: phpcq-composer-cache-dir-${{ matrix.name }}
         with:
           path: ~/.cache/composer
           key: ${{ runner.os }}-build-${{ env.cache-name }}
 
-      - name: PHP ${{ matrix.php }} Cache vendor directory
+      # composer.lock is not committed, so the cache is keyed by composer.json
+      - name: PHP ${{ matrix.name }} Cache vendor directory
         uses: actions/cache@v6
         env:
-          cache-name: phpcq-composer-vendor-${{ matrix.php }}
+          cache-name: phpcq-composer-vendor-${{ matrix.name }}
         with:
           path: vendor
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/composer.lock') }}
+          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('composer.json') }}
           restore-keys: |
             ${{ runner.os }}-build-${{ env.cache-name }}-
 
-      - name: PHP ${{ matrix.php }} Install composer dependencies
+      - name: PHP ${{ matrix.name }} Install composer dependencies
         run: composer ${{ matrix.composer_install }} --prefer-stable --no-interaction --no-progress
 
-      - name: PHP ${{ matrix.php }} Update phpcq
+      - name: PHP ${{ matrix.name }} Update phpcq
         run: ./vendor/bin/phpcq self-update
 
-      - name: PHP ${{ matrix.php }} Install phpcq toolchain
+      - name: PHP ${{ matrix.name }} Install phpcq toolchain
         run: ./vendor/bin/phpcq ${{ matrix.phpcq_install }} -v
 
-      - name: PHP ${{ matrix.php }} Run tests
+      - name: PHP ${{ matrix.name }} Run tests
         run: ./vendor/bin/phpcq run -v -o github-action -o default ${{ matrix.phpcq_flags }}
 
-      - name: PHP ${{ matrix.php }} Upload build directory to artifact
+      - name: PHP ${{ matrix.name }} Upload build directory to artifact
         uses: actions/upload-artifact@v7
         if: ${{ success() || failure() }}
         with:
-          name: phpcq-builds-php-${{ matrix.php }}
+          name: phpcq-builds-php-${{ matrix.name }}
           path: .phpcq/build/
