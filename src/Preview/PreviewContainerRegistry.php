@@ -9,7 +9,8 @@ use function in_array;
 /**
  * Knows the content element types which contain nested elements.
  *
- * Register a type by tagging its service (YAML cannot import the constant, so use the literal name):
+ * Register a type by adding the #[AsPreviewContainer('my_wrapper_type')] attribute to the service class (requires
+ * autoconfigure), or by tagging its service (YAML cannot import the constant, so use the literal name):
  *   tags: [{ name: contao_bootstrap.preview_container, type: my_wrapper_type }]
  * The attribute "type" is required and may be given by multiple tags per service.
  */
