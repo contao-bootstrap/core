@@ -36,7 +36,7 @@ services:
 
   ContaoBootstrap\Core\Preview\PreviewContainerRegistry:
     arguments:
-      - '%contao_bootstrap.preview.containers%'
+      - [] # replaced by PreviewContainerPass
 
   ContaoBootstrap\Core\Preview\SchemaDepth:
     arguments:

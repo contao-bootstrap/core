@@ -41,7 +41,6 @@ final class ContaoBootstrapCoreExtensionSpec extends ObjectBehavior
 
         $container->setParameter('contao_bootstrap.backend.css', [])->shouldBeCalled();
 
-        $container->setParameter('contao_bootstrap.preview.containers', [])->shouldBeCalled();
         $container->setParameter('contao_bootstrap.preview.max_depth', 3)->shouldBeCalled();
 
         $this->load([], $container);
@@ -70,7 +69,6 @@ final class ContaoBootstrapCoreExtensionSpec extends ObjectBehavior
 
         $container->setParameter('contao_bootstrap.backend.css', ['style.css'])->shouldBeCalled();
 
-        $container->setParameter('contao_bootstrap.preview.containers', [])->shouldBeCalled();
         $container->setParameter('contao_bootstrap.preview.max_depth', 3)->shouldBeCalled();
 
         $this->load(
