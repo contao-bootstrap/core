@@ -1,0 +1,38 @@
+.bs-preview {
+    background: #f4f6fb;
+    border: 1px solid #cfd3de;
+    padding: 4px;
+    margin: 2px 0;
+}
+
+.bs-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4px;
+    background: #f4f6fb;
+}
+
+.bs-preview-cell {
+    background: #fff;
+    border: 1px solid #cfd3de;
+    padding: 4px;
+    min-width: 0;
+}
+
+.bs-preview-offset {
+    border: 1px dashed #cfd3de;
+    background: repeating-linear-gradient(45deg, #f4f6fb, #f4f6fb 4px, #cfd3de 4px, #cfd3de 5px);
+}
+
+.bs-preview-leaf {
+    display: block;
+    font-size: 12px;
+    color: #555;
+    padding: 2px 4px;
+}
+
+.bs-preview-tabs,
+.bs-preview-accordion {
+    background: #f4f6fb;
+    border: 1px solid #cfd3de;
+}

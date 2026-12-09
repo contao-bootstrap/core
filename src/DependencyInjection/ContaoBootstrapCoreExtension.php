@@ -52,6 +52,9 @@ final class ContaoBootstrapCoreExtension extends Extension
         $container->setParameter('contao_bootstrap.config', $config['config'] ?? []);
         $container->setParameter('contao_bootstrap.backend.css', $config['backend']['css']);
 
+        $container->setParameter('contao_bootstrap.preview.containers', $config['preview']['containers']);
+        $container->setParameter('contao_bootstrap.preview.max_depth', $config['preview']['max_depth']);
+
         $loader->load('services.yaml');
         $loader->load('listeners.yaml');
     }
