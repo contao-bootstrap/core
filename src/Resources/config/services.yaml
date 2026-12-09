@@ -30,10 +30,6 @@ services:
     tags:
       - {name: 'twig.extension'}
 
-  ContaoBootstrap\Core\Preview\PreviewSizeResolver:
-    class: ContaoBootstrap\Core\Preview\ThemeDefaultPreviewSizeResolver
-    public: true
-
   ContaoBootstrap\Core\Preview\PreviewMode:
     class: ContaoBootstrap\Core\Preview\StaticPreviewMode
     public: true
