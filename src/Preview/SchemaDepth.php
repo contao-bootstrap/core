@@ -16,7 +16,8 @@ final class SchemaDepth
 
     public function canEnter(): bool
     {
-        return $this->current < $this->maxDepth;
+        // The top level container is rendered by Contao's list and never entered, so it counts as one level.
+        return $this->current + 1 < $this->maxDepth;
     }
 
     public function enter(): void

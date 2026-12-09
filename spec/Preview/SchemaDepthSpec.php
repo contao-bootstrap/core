@@ -15,21 +15,23 @@ final class SchemaDepthSpec extends ObjectBehavior
         $this->shouldHaveType(SchemaDepth::class);
     }
 
-    public function it_allows_three_levels_by_default(): void
+    public function it_counts_the_top_level_container_as_first_level(): void
     {
+        // Level 1 is the top level container, which is never entered.
+        $this->canEnter()->shouldBe(true);
         $this->enter();
+        // Level 2 entered, level 3 may still be a schema.
+        $this->canEnter()->shouldBe(true);
         $this->enter();
-        $this->enter();
-
+        // Level 3 entered, level 4 becomes the summary.
         $this->canEnter()->shouldBe(false);
-        $this->current()->shouldBe(3);
+        $this->current()->shouldBe(2);
     }
 
     public function it_stops_at_max_depth(): void
     {
         $this->beConstructedWith(2);
 
-        $this->enter();
         $this->canEnter()->shouldBe(true);
         $this->enter();
         $this->canEnter()->shouldBe(false);
@@ -37,7 +39,7 @@ final class SchemaDepthSpec extends ObjectBehavior
 
     public function it_releases_depth_on_leave(): void
     {
-        $this->beConstructedWith(1);
+        $this->beConstructedWith(2);
 
         $this->enter();
         $this->leave();
