@@ -16,11 +16,13 @@ use Twig\Extension\RuntimeExtensionInterface;
 use function count;
 use function is_array;
 use function is_string;
+use function strlen;
+use function substr;
 use function unserialize;
 
 final class PreviewRuntime implements RuntimeExtensionInterface
 {
-    private const string LEAF_TEMPLATE = '@Contao/twig/backend/bs_preview_leaf.html.twig';
+    private const string LEAF_TEMPLATE = '@Contao/backend/bs_preview_leaf.html.twig';
 
     public function __construct(
         private readonly FragmentRuntime $fragmentRuntime,
@@ -35,14 +37,11 @@ final class PreviewRuntime implements RuntimeExtensionInterface
     {
         $model = $fragment->getContentModel();
 
-        // Without a loaded model no type information is available, so render the element as usual.
-        if (! $model instanceof ContentModel) {
-            return $this->fragmentRuntime->renderContent($fragment);
-        }
-
-        $row         = $model->row();
-        $type        = (string) ($row['type'] ?? '');
-        $isContainer = $this->containers->isContainer($type);
+        // Without an inlined model only the type from the fragment controller is known.
+        $row          = $model instanceof ContentModel ? $model->row() : [];
+        $prefixLength = strlen(ContentElementReference::TAG_NAME) + 1;
+        $type         = (string) ($row['type'] ?? substr($fragment->controller, $prefixLength));
+        $isContainer  = $this->containers->isContainer($type);
 
         if ($isContainer && $this->depth->canEnter()) {
             $this->depth->enter();

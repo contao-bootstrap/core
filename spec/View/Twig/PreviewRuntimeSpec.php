@@ -115,7 +115,7 @@ final class PreviewRuntimeSpec extends ObjectBehavior
 
         $translator->trans('CTE.text.0', [], 'contao_default')->willReturn('Text');
         $twig->render(
-            '@Contao/twig/backend/bs_preview_leaf.html.twig',
+            '@Contao/backend/bs_preview_leaf.html.twig',
             [
                 'type' => 'text',
                 'label' => 'Text',
@@ -137,7 +137,7 @@ final class PreviewRuntimeSpec extends ObjectBehavior
 
         $translator->trans('CTE.text.0', [], 'contao_default')->willReturn('Text');
         $twig->render(
-            '@Contao/twig/backend/bs_preview_leaf.html.twig',
+            '@Contao/backend/bs_preview_leaf.html.twig',
             [
                 'type' => 'text',
                 'label' => 'Text',
@@ -163,12 +163,42 @@ final class PreviewRuntimeSpec extends ObjectBehavior
 
         $translator->trans('CTE.bs_grid_wrapper.0', [], 'contao_default')->willReturn('Grid');
         $twig->render(
-            '@Contao/twig/backend/bs_preview_leaf.html.twig',
+            '@Contao/backend/bs_preview_leaf.html.twig',
             [
                 'type' => 'bs_grid_wrapper',
                 'label' => 'Grid',
                 'headline' => '',
                 'childCount' => 2,
+                'summary' => true,
+            ],
+        )->shouldBeCalled()->willReturn('summary');
+
+        $this->renderChild($fragment)->shouldBe('summary');
+        $this->assertNothingRendered();
+    }
+
+    public function it_guards_depth_for_containers_without_inlined_model(Environment $twig, TranslatorInterface $translator): void
+    {
+        $fragment = $this->fragment('bs_grid_wrapper', [], false);
+
+        $this->renderChild($fragment)->shouldBe('<div>grid</div>');
+
+        if ($this->depth->current() !== 0) {
+            throw new RuntimeException('Depth was not released');
+        }
+
+        $this->depth->enter();
+        $this->depth->enter();
+        $this->rendered = [];
+
+        $translator->trans('CTE.bs_grid_wrapper.0', [], 'contao_default')->willReturn('Grid');
+        $twig->render(
+            '@Contao/backend/bs_preview_leaf.html.twig',
+            [
+                'type' => 'bs_grid_wrapper',
+                'label' => 'Grid',
+                'headline' => '',
+                'childCount' => 0,
                 'summary' => true,
             ],
         )->shouldBeCalled()->willReturn('summary');
@@ -185,7 +215,7 @@ final class PreviewRuntimeSpec extends ObjectBehavior
     }
 
     /** @param array<string,mixed> $data */
-    private function fragment(string $type, array $data = []): ContentElementReference
+    private function fragment(string $type, array $data = [], bool $inline = true): ContentElementReference
     {
         // The model constructor needs the Contao framework, so bypass it and fill the data directly.
         $reflection = new ReflectionClass(ContentModel::class);
@@ -193,6 +223,6 @@ final class PreviewRuntimeSpec extends ObjectBehavior
         $property   = new ReflectionProperty(Model::class, 'arrData');
         $property->setValue($model, ['id' => 1, 'type' => $type] + $data);
 
-        return new ContentElementReference($model, 'main', [], true);
+        return new ContentElementReference($model, 'main', [], $inline);
     }
 }
