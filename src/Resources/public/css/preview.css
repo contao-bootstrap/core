@@ -7,7 +7,8 @@
 
 .bs-preview-grid {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
+    /* The container sets its column count in --bs-preview-columns, nested grids set their own. */
+    grid-template-columns: repeat(var(--bs-preview-columns, 12), minmax(0, 1fr));
     gap: 4px;
     background: #f4f6fb;
 }
