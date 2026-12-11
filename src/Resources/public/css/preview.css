@@ -1,39 +1,24 @@
+/*
+ * Shared backend preview variables. Each maps to a Contao backend variable (light and dark mode)
+ * with the former light mode color as fallback. Grid, accordion and other bundles use them in their own preview styles.
+ */
+:root {
+    --bs-preview-bg: var(--nested-bg, #f4f6fb);
+    --bs-preview-border: var(--border, #cfd3de);
+    --bs-preview-cell-bg: var(--content-bg, #fff);
+    --bs-preview-muted: var(--gray, #555);
+}
+
 .bs-preview {
-    background: #f4f6fb;
-    border: 1px solid #cfd3de;
+    background: var(--bs-preview-bg);
+    border: 1px solid var(--bs-preview-border);
     padding: 4px;
     margin: 2px 0;
-}
-
-.bs-preview-grid {
-    display: grid;
-    /* The container sets its column count in --bs-preview-columns, nested grids set their own. */
-    grid-template-columns: repeat(var(--bs-preview-columns, 12), minmax(0, 1fr));
-    gap: 4px;
-    background: #f4f6fb;
-}
-
-.bs-preview-cell {
-    background: #fff;
-    border: 1px solid #cfd3de;
-    padding: 4px;
-    min-width: 0;
-}
-
-.bs-preview-offset {
-    border: 1px dashed #cfd3de;
-    background: repeating-linear-gradient(45deg, #f4f6fb, #f4f6fb 4px, #cfd3de 4px, #cfd3de 5px);
 }
 
 .bs-preview-leaf {
     display: block;
     font-size: 12px;
-    color: #555;
+    color: var(--bs-preview-muted);
     padding: 2px 4px;
-}
-
-.bs-preview-tabs,
-.bs-preview-accordion {
-    background: #f4f6fb;
-    border: 1px solid #cfd3de;
 }
