@@ -32,6 +32,18 @@ final class Configuration implements ConfigurationInterface
                             ->end()
                         ->end()
                     ->end()
+                    ->arrayNode('preview')
+                        ->info('Backend preview configuration')
+                        ->addDefaultsIfNotSet()
+                        ->children()
+                            ->integerNode('max_depth')
+                                ->info('Maximum nesting depth of recursively rendered preview containers')
+                                ->defaultValue(3)
+                                ->min(1)
+                                ->max(10)
+                            ->end()
+                        ->end()
+                    ->end()
                     ->arrayNode('config')
                         ->info('Customize the bootstrap configuration');
 

@@ -2,7 +2,16 @@ name: Code Quality Diagnostics
 
 on:
   push:
+    branches:
+      - master
+      - develop
+      - 'support/**'
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read

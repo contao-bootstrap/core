@@ -1,0 +1,24 @@
+/*
+ * Shared backend preview variables. Each maps to a Contao backend variable (light and dark mode)
+ * with the former light mode color as fallback. Grid, accordion and other bundles use them in their own preview styles.
+ */
+:root {
+    --bs-preview-bg: var(--nested-bg, #f4f6fb);
+    --bs-preview-border: var(--border, #cfd3de);
+    --bs-preview-cell-bg: var(--content-bg, #fff);
+    --bs-preview-muted: var(--gray, #555);
+}
+
+.bs-preview {
+    background: var(--bs-preview-bg);
+    border: 1px solid var(--bs-preview-border);
+    padding: 4px;
+    margin: 2px 0;
+}
+
+.bs-preview-leaf {
+    display: block;
+    font-size: 12px;
+    color: var(--bs-preview-muted);
+    padding: 2px 4px;
+}

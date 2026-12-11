@@ -29,3 +29,30 @@ services:
       - '@contao_bootstrap.environment'
     tags:
       - {name: 'twig.extension'}
+
+  ContaoBootstrap\Core\Preview\PreviewMode:
+    class: ContaoBootstrap\Core\Preview\StaticPreviewMode
+    public: true
+
+  ContaoBootstrap\Core\Preview\PreviewContainerRegistry:
+    arguments:
+      - [] # replaced by PreviewContainerPass
+
+  ContaoBootstrap\Core\Preview\SchemaDepth:
+    arguments:
+      - '%contao_bootstrap.preview.max_depth%'
+    shared: true
+
+  ContaoBootstrap\Core\View\Twig\PreviewExtension:
+    tags:
+      - {name: 'twig.extension'}
+
+  ContaoBootstrap\Core\View\Twig\PreviewRuntime:
+    arguments:
+      - '@contao.twig.fragment_runtime'
+      - '@ContaoBootstrap\Core\Preview\PreviewContainerRegistry'
+      - '@ContaoBootstrap\Core\Preview\SchemaDepth'
+      - '@translator'
+      - '@twig'
+    tags:
+      - {name: 'twig.runtime'}
