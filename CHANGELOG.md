@@ -2,6 +2,23 @@
 Changelog
 =========
 
+3.3.0 (2026-12-11)
+------------------
+
+### Added
+
+ - Add extension points for a schematic backend preview of nested containers: `PreviewMode`, `PreviewContainerRegistry`
+   and `SchemaDepth`
+ - Register preview containers with the `#[AsPreviewContainer]` attribute or the `contao_bootstrap.preview_container`
+   service tag
+ - Add the Twig function `bs_preview_child` which renders nested containers recursively and summarizes other elements
+ - Add the bundle configuration `contao_bootstrap.preview.max_depth` (1-10, default 3)
+ - Add shared backend preview styles based on the Contao backend variables (dark mode support)
+
+### Changed
+
+ - Conflict with `terminal42/escargot` 1.6.0
+
 3.2.1 (2026-12-07)
 ------------------
 
