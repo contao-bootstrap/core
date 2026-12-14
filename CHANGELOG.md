@@ -2,6 +2,14 @@
 Changelog
 =========
 
+Unreleased
+----------
+
+### Changed
+
+ - `bs_preview_child()` renders elements, which are no preview containers, with their real backend preview instead of
+   a placeholder with type and headline. Preview containers beyond the maximum depth are still summarized.
+
 3.3.0 (2026-12-11)
 ------------------
 

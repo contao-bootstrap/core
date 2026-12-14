@@ -53,6 +53,11 @@ final class PreviewRuntime implements RuntimeExtensionInterface
             }
         }
 
+        // Other elements are shown with their real backend preview. Containers beyond the depth are summarized.
+        if (! $isContainer) {
+            return '<div class="bs-preview-element">' . $this->fragmentRuntime->renderContent($fragment) . '</div>';
+        }
+
         $nested = $fragment->attributes['nestedFragments'] ?? [];
 
         return $this->twig->render(
@@ -62,7 +67,7 @@ final class PreviewRuntime implements RuntimeExtensionInterface
                 'label' => $this->translator->trans('CTE.' . $type . '.0', [], 'contao_default'),
                 'headline' => $this->headline($row),
                 'childCount' => is_array($nested) ? count($nested) : 0,
-                'summary' => $isContainer,
+                'summary' => true,
             ],
         );
     }
