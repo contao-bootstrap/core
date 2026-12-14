@@ -24,6 +24,8 @@ final class PreviewRuntime implements RuntimeExtensionInterface
 {
     private const string LEAF_TEMPLATE = '@Contao/backend/bs_preview_leaf.html.twig';
 
+    private const string ELEMENT_TEMPLATE = '@Contao/backend/bs_preview_element.html.twig';
+
     public function __construct(
         private readonly FragmentRuntime $fragmentRuntime,
         private readonly PreviewContainerRegistry $containers,
@@ -55,7 +57,10 @@ final class PreviewRuntime implements RuntimeExtensionInterface
 
         // Other elements are shown with their real backend preview. Containers beyond the depth are summarized.
         if (! $isContainer) {
-            return '<div class="bs-preview-element">' . $this->fragmentRuntime->renderContent($fragment) . '</div>';
+            return $this->twig->render(
+                self::ELEMENT_TEMPLATE,
+                ['type' => $type, 'content' => $this->fragmentRuntime->renderContent($fragment)],
+            );
         }
 
         $nested = $fragment->attributes['nestedFragments'] ?? [];

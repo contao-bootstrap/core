@@ -111,9 +111,12 @@ final class PreviewRuntimeSpec extends ObjectBehavior
     {
         $fragment = $this->fragment('text', ['headline' => serialize(['value' => 'Über mich', 'unit' => 'h2'])]);
 
-        $twig->render(Argument::cetera())->shouldNotBeCalled();
+        $twig->render(
+            '@Contao/backend/bs_preview_element.html.twig',
+            ['type' => 'text', 'content' => '<div>grid</div>'],
+        )->shouldBeCalled()->willReturn('element');
 
-        $this->renderChild($fragment)->shouldBe('<div class="bs-preview-element"><div>grid</div></div>');
+        $this->renderChild($fragment)->shouldBe('element');
 
         if ($this->rendered !== [$fragment]) {
             throw new RuntimeException('Element was not rendered via the fragment runtime');
@@ -127,9 +130,11 @@ final class PreviewRuntimeSpec extends ObjectBehavior
 
         $fragment = $this->fragment('text');
 
-        $twig->render(Argument::cetera())->shouldNotBeCalled();
+        $twig->render('@Contao/backend/bs_preview_element.html.twig', Argument::any())
+            ->shouldBeCalled()
+            ->willReturn('element');
 
-        $this->renderChild($fragment)->shouldBe('<div class="bs-preview-element"><div>grid</div></div>');
+        $this->renderChild($fragment)->shouldBe('element');
 
         if ($this->depth->current() !== 2) {
             throw new RuntimeException('Depth was changed by an element');
