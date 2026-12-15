@@ -112,8 +112,8 @@ final class PreviewRuntimeSpec extends ObjectBehavior
         $fragment = $this->fragment('text', ['headline' => serialize(['value' => 'Über mich', 'unit' => 'h2'])]);
 
         $twig->render(
-            '@Contao/backend/bs_preview_element.html.twig',
-            ['type' => 'text', 'content' => '<div>grid</div>'],
+            '@Contao/backend/bs_preview_leaf.html.twig',
+            ['type' => 'text', 'container' => false, 'content' => '<div>grid</div>'],
         )->shouldBeCalled()->willReturn('element');
 
         $this->renderChild($fragment)->shouldBe('element');
@@ -130,7 +130,7 @@ final class PreviewRuntimeSpec extends ObjectBehavior
 
         $fragment = $this->fragment('text');
 
-        $twig->render('@Contao/backend/bs_preview_element.html.twig', Argument::any())
+        $twig->render('@Contao/backend/bs_preview_leaf.html.twig', Argument::withEntry('container', false))
             ->shouldBeCalled()
             ->willReturn('element');
 
@@ -158,7 +158,7 @@ final class PreviewRuntimeSpec extends ObjectBehavior
                 'label' => 'Grid',
                 'headline' => 'Intro',
                 'childCount' => 0,
-                'summary' => true,
+                'container' => true,
             ],
         )->shouldBeCalled()->willReturn('leaf');
 
@@ -185,7 +185,7 @@ final class PreviewRuntimeSpec extends ObjectBehavior
                 'label' => 'Grid',
                 'headline' => '',
                 'childCount' => 2,
-                'summary' => true,
+                'container' => true,
             ],
         )->shouldBeCalled()->willReturn('summary');
 
@@ -215,7 +215,7 @@ final class PreviewRuntimeSpec extends ObjectBehavior
                 'label' => 'Grid',
                 'headline' => '',
                 'childCount' => 0,
-                'summary' => true,
+                'container' => true,
             ],
         )->shouldBeCalled()->willReturn('summary');
 
