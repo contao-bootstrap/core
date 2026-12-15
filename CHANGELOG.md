@@ -2,6 +2,17 @@
 Changelog
 =========
 
+3.4.0 (2026-12-15)
+------------------
+
+### Changed
+
+ - `bs_preview_child()` renders elements, which are no preview containers, with their real backend preview instead of
+   a placeholder with type and headline. Preview containers beyond the maximum depth are still summarized.
+ - The template `backend/bs_preview_leaf` renders both: the variable `container` replaces `summary`. It always gets
+   `type`, `label`, `headline` and `childCount`; `content` is the backend preview of an element and `null` for a
+   summarized container. Adjust overridden templates accordingly.
+
 3.3.0 (2026-12-11)
 ------------------
 

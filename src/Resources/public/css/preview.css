@@ -22,3 +22,19 @@
     color: var(--bs-preview-muted);
     padding: 2px 4px;
 }
+
+/* Real backend preview of an element inside a schema (grid cell, accordion item, tab pane). */
+.bs-preview-element {
+    min-width: 0;
+    overflow: hidden;
+    padding: 2px 4px;
+}
+
+.bs-preview-element + .bs-preview-element {
+    border-top: 1px dashed var(--bs-preview-border);
+}
+
+.bs-preview-element img {
+    max-width: 100%;
+    height: auto;
+}

@@ -1,1 +1,7 @@
-<span class="bs-preview-leaf">{{ label }}{% if headline %} · {{ headline }}{% endif %}{% if summary %} · {{ 'MSC.bs_preview_elements'|trans([childCount], 'contao_default') }}{% endif %}</span>
+{% if container %}
+  {# Preview containers beyond the maximum depth are summarized. #}
+  <span class="bs-preview-leaf">{{ label }}{% if headline %} · {{ headline }}{% endif %} · {{ 'MSC.bs_preview_elements'|trans([childCount], 'contao_default') }}</span>
+{% else %}
+  {# The backend preview of the element is rendered by Contao, it is HTML already. #}
+  <div class="bs-preview-element">{{ content|raw }}</div>
+{% endif %}

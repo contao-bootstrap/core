@@ -107,47 +107,71 @@ final class PreviewRuntimeSpec extends ObjectBehavior
         }
     }
 
-    public function it_renders_leaf_for_non_container(
-        TranslatorInterface $translator,
-        Environment $twig,
-    ): void {
+    public function it_renders_the_backend_preview_of_non_containers(Environment $twig): void
+    {
         $fragment = $this->fragment('text', ['headline' => serialize(['value' => 'Über mich', 'unit' => 'h2'])]);
 
-        $translator->trans('CTE.text.0', [], 'contao_default')->willReturn('Text');
         $twig->render(
             '@Contao/backend/bs_preview_leaf.html.twig',
             [
                 'type' => 'text',
-                'label' => 'Text',
+                'container' => false,
+                'label' => 'CTE.text.0',
                 'headline' => 'Über mich',
                 'childCount' => 0,
-                'summary' => false,
+                'content' => '<div>grid</div>',
             ],
-        )->shouldBeCalled()->willReturn('<span>leaf</span>');
+        )->shouldBeCalled()->willReturn('element');
 
-        $this->renderChild($fragment)->shouldBe('<span>leaf</span>');
-        $this->assertNothingRendered();
+        $this->renderChild($fragment)->shouldBe('element');
+
+        if ($this->rendered !== [$fragment]) {
+            throw new RuntimeException('Element was not rendered via the fragment runtime');
+        }
+    }
+
+    public function it_renders_non_containers_regardless_of_the_depth(Environment $twig): void
+    {
+        $this->depth->enter();
+        $this->depth->enter();
+
+        $fragment = $this->fragment('text');
+
+        $twig->render('@Contao/backend/bs_preview_leaf.html.twig', Argument::withEntry('container', false))
+            ->shouldBeCalled()
+            ->willReturn('element');
+
+        $this->renderChild($fragment)->shouldBe('element');
+
+        if ($this->depth->current() !== 2) {
+            throw new RuntimeException('Depth was changed by an element');
+        }
     }
 
     public function it_falls_back_to_name_when_headline_is_empty(
         TranslatorInterface $translator,
         Environment $twig,
     ): void {
-        $fragment = $this->fragment('text', ['name' => 'Intro']);
+        $this->depth->enter();
+        $this->depth->enter();
 
-        $translator->trans('CTE.text.0', [], 'contao_default')->willReturn('Text');
+        $fragment = $this->fragment('bs_grid_wrapper', ['name' => 'Intro']);
+
+        $translator->trans('CTE.bs_grid_wrapper.0', [], 'contao_default')->willReturn('Grid');
         $twig->render(
             '@Contao/backend/bs_preview_leaf.html.twig',
             [
-                'type' => 'text',
-                'label' => 'Text',
+                'type' => 'bs_grid_wrapper',
+                'label' => 'Grid',
                 'headline' => 'Intro',
                 'childCount' => 0,
-                'summary' => false,
+                'container' => true,
+                'content' => null,
             ],
         )->shouldBeCalled()->willReturn('leaf');
 
         $this->renderChild($fragment)->shouldBe('leaf');
+        $this->assertNothingRendered();
     }
 
     public function it_renders_summary_when_depth_exceeded(
@@ -169,7 +193,8 @@ final class PreviewRuntimeSpec extends ObjectBehavior
                 'label' => 'Grid',
                 'headline' => '',
                 'childCount' => 2,
-                'summary' => true,
+                'container' => true,
+                'content' => null,
             ],
         )->shouldBeCalled()->willReturn('summary');
 
@@ -199,7 +224,8 @@ final class PreviewRuntimeSpec extends ObjectBehavior
                 'label' => 'Grid',
                 'headline' => '',
                 'childCount' => 0,
-                'summary' => true,
+                'container' => true,
+                'content' => null,
             ],
         )->shouldBeCalled()->willReturn('summary');
 
