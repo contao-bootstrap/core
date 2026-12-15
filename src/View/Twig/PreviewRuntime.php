@@ -53,24 +53,19 @@ final class PreviewRuntime implements RuntimeExtensionInterface
             }
         }
 
-        // Other elements are shown with their real backend preview. Containers beyond the depth are summarized.
-        if (! $isContainer) {
-            return $this->twig->render(
-                self::LEAF_TEMPLATE,
-                ['type' => $type, 'container' => false, 'content' => $this->fragmentRuntime->renderContent($fragment)],
-            );
-        }
-
         $nested = $fragment->attributes['nestedFragments'] ?? [];
 
+        // Other elements are shown with their real backend preview. Containers beyond the depth are summarized, so
+        // their content must not be rendered.
         return $this->twig->render(
             self::LEAF_TEMPLATE,
             [
                 'type' => $type,
-                'container' => true,
+                'container' => $isContainer,
                 'label' => $this->translator->trans('CTE.' . $type . '.0', [], 'contao_default'),
                 'headline' => $this->headline($row),
                 'childCount' => is_array($nested) ? count($nested) : 0,
+                'content' => $isContainer ? null : $this->fragmentRuntime->renderContent($fragment),
             ],
         );
     }

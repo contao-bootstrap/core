@@ -113,7 +113,14 @@ final class PreviewRuntimeSpec extends ObjectBehavior
 
         $twig->render(
             '@Contao/backend/bs_preview_leaf.html.twig',
-            ['type' => 'text', 'container' => false, 'content' => '<div>grid</div>'],
+            [
+                'type' => 'text',
+                'container' => false,
+                'label' => 'CTE.text.0',
+                'headline' => 'Über mich',
+                'childCount' => 0,
+                'content' => '<div>grid</div>',
+            ],
         )->shouldBeCalled()->willReturn('element');
 
         $this->renderChild($fragment)->shouldBe('element');
@@ -159,6 +166,7 @@ final class PreviewRuntimeSpec extends ObjectBehavior
                 'headline' => 'Intro',
                 'childCount' => 0,
                 'container' => true,
+                'content' => null,
             ],
         )->shouldBeCalled()->willReturn('leaf');
 
@@ -186,6 +194,7 @@ final class PreviewRuntimeSpec extends ObjectBehavior
                 'headline' => '',
                 'childCount' => 2,
                 'container' => true,
+                'content' => null,
             ],
         )->shouldBeCalled()->willReturn('summary');
 
@@ -216,6 +225,7 @@ final class PreviewRuntimeSpec extends ObjectBehavior
                 'headline' => '',
                 'childCount' => 0,
                 'container' => true,
+                'content' => null,
             ],
         )->shouldBeCalled()->willReturn('summary');
 
